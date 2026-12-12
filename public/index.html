@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13102B">
+<title>Мой город: попробуй сейчас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Oswald:wght@600&display=swap">
+<style>
+:root{--bg:#13102B;--card:#1E1A42;--line:#3A3470;--text:#F4F1FF;--muted:#B3ADD9;--soft:#D6D1F2;--cyan:#35E0F2;--pink:#FF5CAD;--amber:#FFC247;--ink:#13102B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.screen{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:20px 22px 24px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.06em}
+.iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;flex:none}
+.lang{display:flex;gap:6px}
+.lang button{min-width:48px;height:44px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px;font-weight:700}
+.lang button.on{background:var(--cyan);border-color:var(--cyan);color:#0E0B24;font-weight:800}
+.right{display:flex;align-items:center;gap:8px}
+h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:38px;line-height:1.08;text-transform:uppercase;margin:22px 0 0}
+h1 em{font-style:normal;color:var(--cyan)}
+.sub{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.label{margin:24px 0 10px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px}
+.opt{width:100%;min-height:56px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:transparent;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.opt.sel{border:2px solid var(--cyan);background:var(--card);font-weight:800}
+.opt[disabled]{color:#9A94C8;cursor:default}
+.radio{width:26px;height:26px;border-radius:13px;border:2px solid #6A63A8;flex:none;display:flex;align-items:center;justify-content:center}
+.sel .radio{background:var(--cyan);border-color:var(--cyan)}
+.pill{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:16px;font-weight:700}
+.pill.sel{border:2px solid var(--cyan);background:var(--card);font-weight:800}
+.bottom{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.cta{min-height:56px;border-radius:28px;border:0;background:var(--pink);color:var(--ink);font-size:17px;font-weight:800;width:100%}
+.cta.ghost{background:transparent;border:1px solid var(--cyan);color:var(--cyan);min-height:52px;font-size:16px}
+.link{min-height:44px;background:none;border:0;color:var(--muted);font-size:14px;font-weight:700}
+.note{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.center{text-align:center}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;border:1px solid var(--muted);color:var(--soft)}
+.tag.cyan{border-color:var(--cyan);color:var(--cyan)}
+.tag.amber{border-color:var(--amber);color:var(--amber)}
+.tag.pink{background:var(--pink);border-color:var(--pink);color:var(--ink);font-weight:800}
+.test{font-size:12px;font-weight:800;letter-spacing:.06em;padding:6px 10px;border-radius:14px;border:1px solid var(--amber);color:var(--amber);white-space:nowrap}
+.dcard{display:block;width:100%;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.dcard.best{border:2px solid var(--cyan)}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dname{font-family:'Oswald',sans-serif;font-weight:600;font-size:24px;text-transform:uppercase}
+.dtext{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:24px}
+.t th,.t td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:14px;font-weight:700}
+.t thead th{padding:12px 10px;font-weight:800}
+.t tbody th{font-size:12px;color:var(--muted)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.step{padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:flex;gap:12px}
+.num{width:36px;height:36px;border-radius:18px;font-family:'Oswald',sans-serif;font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.week{font-size:12px;font-weight:800;letter-spacing:.08em}
+.stitle{margin-top:4px;font-size:17px;font-weight:800}
+.sdesc{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--soft)}
+.progress{flex:1;display:flex;gap:6px}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress i.on{background:var(--cyan)}
+.count{font-size:13px;font-weight:700;color:var(--muted)}
+.q{margin:18px 0 8px;font-size:16px;font-weight:800;line-height:1.35}
+.field{display:block;width:100%;min-height:52px;margin-top:8px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:700 17px 'Manrope',system-ui,sans-serif}
+.field:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flabel{display:block;margin-top:16px;font-size:14px;font-weight:700;color:var(--soft)}
+.err{min-height:20px;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--amber)}
+.log{margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1.5;color:var(--soft);white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ============================================================
+   МОЙ ГОРОД: ПОПРОБУЙ СЕЙЧАС (MVP)
+   Работает с server.js. Без аккаунта ответы остаются в браузере,
+   с аккаунтом сохраняются ещё и на сервере.
+   Структура:
+   1. ДАННЫЕ      — направления, возможности, вопросы (ТЕСТОВЫЕ, замените реальными)
+   2. ТЕКСТЫ      — интерфейс на русском и казахском
+   3. ЛОГИКА      — подсчёт баллов, фильтр по возрасту и времени, сравнение, план
+   4. ИНТЕРФЕЙС   — экраны и обработчики
+   ============================================================ */
+
+/* ---------- 1. ДАННЫЕ (ТЕСТОВЫЕ) ---------- */
+
+// Порядок важен: при равных баллах побеждает направление выше в списке
+const DIR_ORDER = ['tech', 'food', 'craft', 'care', 'biz'];
+
+const DIRECTIONS = {
+  tech:  { name: { ru: 'Техника и ремонт',       kk: 'Техника және жөндеу' },
+           bigNow: { ru: 'курсы или колледж по специальности', kk: 'мамандық бойынша курстар немесе колледж' } },
+  food:  { name: { ru: 'Еда и сервис',           kk: 'Тағам және қызмет көрсету' },
+           bigNow: { ru: 'колледж или кулинарные курсы', kk: 'колледж немесе аспаздық курстар' } },
+  craft: { name: { ru: 'Дизайн и ремесло',       kk: 'Дизайн және қолөнер' },
+           bigNow: { ru: 'студия или курсы дизайна', kk: 'дизайн студиясы немесе курстары' } },
+  care:  { name: { ru: 'Помощь людям',           kk: 'Адамдарға көмектесу' },
+           bigNow: { ru: 'подготовка к поступлению в вуз или колледж', kk: 'жоғары оқу орнына немесе колледжке дайындық' } },
+  biz:   { name: { ru: 'Торговля и свой бизнес', kk: 'Сауда және жеке кәсіп' },
+           bigNow: { ru: 'школа предпринимателей или стажировка', kk: 'кәсіпкерлер мектебі немесе тағылымдама' } }
+};
+
+// Города. ready: true — есть данные. Чтобы добавить город, добавьте блок в OPPS.
+const CITIES = [
+  { id: 'semey',   ready: true,  name: { ru: 'Семей', kk: 'Семей' },                       in: { ru: 'В Семее', kk: 'Семейде' } },
+  { id: 'ustkam',  ready: false, name: { ru: 'Усть-Каменогорск', kk: 'Өскемен' },          in: { ru: 'В Усть-Каменогорске', kk: 'Өскемендегі' } },
+  { id: 'pavlodar', ready: false, name: { ru: 'Павлодар', kk: 'Павлодар' },                in: { ru: 'В Павлодаре', kk: 'Павлодарда' } }
+];
+
+// Возможности по городам. minAge — с какого возраста доступно, hours — часов в неделю.
+// ТЕСТОВЫЕ ДАННЫЕ: замените реальными местами и контактами.
+const OPPS = {
+  semey: {
+    tech: [
+      { minAge: 14, hours: 2,  ru: 'Пробный день в мастерской или сервисе',       kk: 'Шеберханада немесе сервисте сынақ күні' },
+      { minAge: 14, hours: 3,  ru: 'Кружок робототехники или электроники',         kk: 'Робототехника немесе электроника үйірмесі' },
+      { minAge: 12, hours: 2,  ru: 'Онлайн-курс по основам электроники',           kk: 'Электроника негіздері бойынша онлайн-курс' },
+      { minAge: 16, hours: 5,  ru: 'Помощник в сервисном центре',                  kk: 'Сервис орталығында көмекші' }
+    ],
+    food: [
+      { minAge: 14, hours: 1,  ru: 'Встреча с поваром или кондитером',             kk: 'Аспазбен немесе кондитермен кездесу' },
+      { minAge: 15, hours: 4,  ru: 'Помощь на кухне или в кафе по выходным',       kk: 'Демалыс күндері асханада немесе кафеде көмектесу' },
+      { minAge: 12, hours: 2,  ru: 'Онлайн-мастер-класс по выпечке',               kk: 'Наубайшылық бойынша онлайн-шеберлік сабағы' }
+    ],
+    craft: [
+      { minAge: 12, hours: 3,  ru: 'Кружок рисования, шитья или декора',           kk: 'Сурет салу, тігу немесе декор үйірмесі' },
+      { minAge: 14, hours: 1,  ru: 'Встреча с местным мастером',                   kk: 'Жергілікті шебермен кездесу' },
+      { minAge: 12, hours: 2,  ru: 'Онлайн-курс по основам дизайна',               kk: 'Дизайн негіздері бойынша онлайн-курс' },
+      { minAge: 16, hours: 5,  ru: 'Помощник мастера на ярмарке или в мастерской', kk: 'Жәрмеңкеде немесе шеберханада шебердің көмекшісі' }
+    ],
+    care: [
+      { minAge: 14, hours: 3,  ru: 'Волонтёрство в школе или центре помощи',       kk: 'Мектепте немесе көмек орталығында еріктілік' },
+      { minAge: 14, hours: 1,  ru: 'Встреча с учителем, врачом или соцработником', kk: 'Мұғаліммен, дәрігермен немесе әлеуметтік қызметкермен кездесу' },
+      { minAge: 12, hours: 2,  ru: 'Онлайн-курс по основам первой помощи',         kk: 'Алғашқы көмек негіздері бойынша онлайн-курс' }
+    ],
+    biz: [
+      { minAge: 14, hours: 1,  ru: 'Встреча с местным предпринимателем',           kk: 'Жергілікті кәсіпкермен кездесу' },
+      { minAge: 15, hours: 3,  ru: 'Помощь на точке продаж или ярмарке',           kk: 'Сауда нүктесінде немесе жәрмеңкеде көмектесу' },
+      { minAge: 12, hours: 2,  ru: 'Онлайн-курс «Первая бизнес-идея»',             kk: '«Алғашқы бизнес-идея» онлайн-курсы' }
+    ]
+  }
+};
+
+// Вопросы. w — баллы, которые ответ добавляет направлениям. Вопрос про время баллов не даёт, он фильтрует.
+const QUIZ = [
+  { id: 'hands',
+    q: { ru: 'Что тебе нравится делать руками?', kk: 'Қолмен не істегенді ұнатасың?' },
+    opts: [
+      { t: { ru: 'Чинить и собирать',        kk: 'Жөндеу және құрастыру' },            w: { tech: 3 } },
+      { t: { ru: 'Готовить и печь',          kk: 'Тамақ пісіру және наубайшылық' },    w: { food: 3 } },
+      { t: { ru: 'Рисовать, шить, мастерить', kk: 'Сурет салу, тігу, қолөнер' },       w: { craft: 3 } },
+      { t: { ru: 'Ничего из этого',          kk: 'Ешқайсысы' },                         w: {} } ] },
+  { id: 'people',
+    q: { ru: 'С кем тебе легче работать?', kk: 'Кіммен жұмыс істеу саған жеңілірек?' },
+    opts: [
+      { t: { ru: 'С людьми',                 kk: 'Адамдармен' },                        w: { care: 2, food: 1, biz: 1 } },
+      { t: { ru: 'С техникой и цифрами',     kk: 'Техникамен және сандармен' },        w: { tech: 2, biz: 1 } },
+      { t: { ru: 'Один, в тишине',           kk: 'Жалғыз, тыныштықта' },                w: { craft: 2, tech: 1 } },
+      { t: { ru: 'По-разному',               kk: 'Әртүрлі' },                           w: {} } ] },
+  { id: 'value',
+    q: { ru: 'Что для тебя важнее?', kk: 'Сен үшін не маңыздырақ?' },
+    opts: [
+      { t: { ru: 'Помогать другим',          kk: 'Басқаларға көмектесу' },              w: { care: 3 } },
+      { t: { ru: 'Своё дело',                kk: 'Өз ісім' },                           w: { biz: 3 } },
+      { t: { ru: 'Видеть готовый результат', kk: 'Дайын нәтижені көру' },               w: { craft: 1, tech: 1, food: 1 } },
+      { t: { ru: 'Стабильный заработок',     kk: 'Тұрақты табыс' },                     w: { tech: 1, care: 1, biz: 1 } } ] },
+  { id: 'learn',
+    q: { ru: 'Как тебе проще учиться?', kk: 'Саған қалай оқыған оңай?' },
+    opts: [
+      { t: { ru: 'Смотреть и повторять',     kk: 'Қарап, қайталап' },                   w: { food: 2, craft: 2 } },
+      { t: { ru: 'Читать и разбираться самому', kk: 'Оқып, өзім түсініп' },             w: { tech: 2, biz: 1 } },
+      { t: { ru: 'Спрашивать и обсуждать',   kk: 'Сұрап, талқылап' },                   w: { care: 2, biz: 2 } },
+      { t: { ru: 'Пробовать и ошибаться',    kk: 'Байқап, қателесіп' },                 w: { tech: 1, food: 1, craft: 1 } } ] },
+  { id: 'hours', type: 'hours',
+    q: { ru: 'Сколько времени в неделю ты можешь выделить?', kk: 'Аптасына қанша уақыт бөле аласың?' },
+    opts: [
+      { t: { ru: 'До 2 часов',  kk: '2 сағатқа дейін' },  hours: 2 },
+      { t: { ru: 'До 5 часов',  kk: '5 сағатқа дейін' },  hours: 5 },
+      { t: { ru: 'До 10 часов', kk: '10 сағатқа дейін' }, hours: 10 } ] }
+];
+
+// Метрика «до/после»: сколько вариантов человек может назвать и насколько ему понятно, что делать дальше
+const COUNT_OPTS = ['0', '1–2', '3–4', '5+'];
+const CLEAR_OPTS = ['1', '2', '3', '4', '5'];
+
+/* ---------- 2. ТЕКСТЫ ИНТЕРФЕЙСА ---------- */
+
+const STR = {
+  ru: {
+    tagline: 'Попробуй<br><em>свой город</em>',
+    sub: 'Пять вопросов, две минуты. Покажем, что можно попробовать у себя уже сейчас.',
+    yourCity: 'Твой город', yourGrade: 'Твой класс', soon: 'скоро',
+    start: 'Начать', privacy: 'Ответы остаются на твоём телефоне',
+    preTitle: 'Пара вопросов<br><em>до начала</em>',
+    preCount: 'Сколько вариантов, чем заняться в своём городе, ты можешь назвать?',
+    preClear: 'Насколько тебе понятно, что делать дальше? (1 — совсем не понятно, 5 — всё понятно)',
+    next: 'Дальше', skip: 'Пропустить вопрос', back: 'Назад',
+    resultsTitle: 'Тебе может<br><em>подойти</em>', testData: 'Тестовые данные',
+    match: 'Совпадение', high: 'высокое', mid: 'среднее', fromAge: 'с {n} лет',
+    opensAt: 'С {n} лет откроется: ', explore: 'Пока непонятно, что тебе ближе. Попробуй три «разведки» на неделю.',
+    compareTitle: 'Остаться<br><em>или уехать?</em>', compareSub: 'Оба варианта нормальные: смотри и выбирай.',
+    inBig: 'В Астане или Алматы',
+    rIncome: 'Доход на старте', rCost: 'Расходы на жизнь', rJob: 'Первая работа', rNow: 'Что сделать сейчас',
+    lower: 'ниже', higher: 'выше', easier: 'найти проще', competition: 'конкуренция выше',
+    exact: 'Точные цифры подставим из реальных данных по городу.',
+    getPlan: 'Получить план на 30 дней', toDirs: 'Вернуться к направлениям',
+    planTitle: 'Твои 3 шага<br><em>на 30 дней</em>',
+    week1: 'Неделя 1', week2: 'Неделя 2', week34: 'Недели 3–4',
+    gradeLbl: '{n} класс', hoursLbl: 'до {n} ч в неделю',
+    s1: 'Сделай первый шаг', s2: 'Задай три вопроса специалисту',
+    s2d: 'Что нравится в работе? С чего начинал(а)? Чему учиться уже сейчас?',
+    s3: 'Запиши, что понравилось', s3d: 'Три строки: что было интересно, что нет, что попробуешь дальше.',
+    afterTitle: 'А теперь ответь ещё раз',
+    postCount: 'Сколько вариантов ты можешь назвать теперь?', postClear: 'Насколько тебе теперь понятно, что делать дальше?',
+    willDo: 'Что из этого ты сделаешь?', all: 'Всё', one: 'Один шаг', none: 'Пока ничего',
+    share: 'Поделиться планом', copied: 'Скопировано', testLog: 'Данные для журнала теста', copy: 'Скопировать', restart: 'Пройти заново',
+    planHeader: 'Мой план на 30 дней', counted: '{n} / {total}',
+    login: 'Войти', register: 'Создать аккаунт', nick: 'Ник', password: 'Пароль',
+    authTitle: 'Твой город<br><em>ждёт тебя</em>', authSub: 'С аккаунтом твои результаты не потеряются.',
+    nickHint: 'От 3 до 20 букв или цифр. Не пиши настоящую фамилию.', passHint: 'Не короче 6 символов.',
+    guest: 'Продолжить без аккаунта', account: 'Аккаунт', logout: 'Выйти', toStart: 'На главную',
+    hello: 'Привет,<br><em>{n}</em>', myRuns: 'Мои результаты', noRuns: 'Пока пусто. Пройди вопросы и отметь, что сделаешь из плана.',
+    loading: 'Загрузка…', privacyAcc: 'Результаты сохраняются в твоём аккаунте', notSaved: 'Не сохранилось на сервере: ',
+    e_username_taken: 'Этот ник занят. Выбери другой.', e_bad_username: 'Ник: от 3 до 20 букв, цифр или знаков _ . - без пробелов.',
+    e_bad_password: 'Пароль: от 6 до 100 символов.', e_bad_credentials: 'Неверный ник или пароль.',
+    e_unauthorized: 'Войди снова: сессия закончилась.', e_too_many_requests: 'Слишком много попыток. Подожди 10 минут.',
+    e_network: 'Нет связи с сервером.', e_other: 'Не получилось. Попробуй ещё раз.'
+  },
+  kk: {
+    tagline: 'Өз қаланды<br><em>байқап көр</em>',
+    sub: 'Бес сұрақ, екі минут. Өз қалаңда қазір не байқап көруге болатынын көрсетеміз.',
+    yourCity: 'Қалаң', yourGrade: 'Сыныбың', soon: 'жақында',
+    start: 'Бастау', privacy: 'Жауаптар телефоныңда қалады',
+    preTitle: 'Бастамас бұрын<br><em>екі сұрақ</em>',
+    preCount: 'Өз қалаңда немен айналысуға болатын қанша нұсқаны атай аласың?',
+    preClear: 'Әрі қарай не істеу керегі қаншалықты түсінікті? (1 — мүлде түсініксіз, 5 — бәрі түсінікті)',
+    next: 'Әрі қарай', skip: 'Сұрақты өткізу', back: 'Артқа',
+    resultsTitle: 'Саған сәйкес<br><em>келуі мүмкін</em>', testData: 'Сынақ деректері',
+    match: 'Сәйкестік', high: 'жоғары', mid: 'орташа', fromAge: '{n} жастан',
+    opensAt: '{n} жастан ашылады: ', explore: 'Саған не жақынырақ екені әзірге белгісіз. Бір апта бойы үш «барлау» жасап көр.',
+    compareTitle: 'Қалу керек пе,<br><em>кету керек пе?</em>', compareSub: 'Екі нұсқа да дұрыс: қарап, таңда.',
+    inBig: 'Астанада немесе Алматыда',
+    rIncome: 'Бастапқы табыс', rCost: 'Күнкөріс шығыны', rJob: 'Алғашқы жұмыс', rNow: 'Қазір не істеу керек',
+    lower: 'төмен', higher: 'жоғары', easier: 'табу оңайырақ', competition: 'бәсеке жоғары',
+    exact: 'Нақты сандарды қала бойынша шынайы деректерден қоямыз.',
+    getPlan: '30 күндік жоспар алу', toDirs: 'Бағыттарға оралу',
+    planTitle: '30 күнге арналған<br><em>3 қадамың</em>',
+    week1: '1-апта', week2: '2-апта', week34: '3–4-апта',
+    gradeLbl: '{n}-сынып', hoursLbl: 'аптасына {n} сағатқа дейін',
+    s1: 'Алғашқы қадамыңды жаса', s2: 'Маманға үш сұрақ қой',
+    s2d: 'Жұмыстың несі ұнайды? Неден бастадың? Қазірден бастап нені үйрену керек?',
+    s3: 'Ұнағанын жазып қой', s3d: 'Үш жол: не қызықты болды, не болмады, әрі қарай нені байқап көресің.',
+    afterTitle: 'Енді тағы бір рет жауап бер',
+    postCount: 'Енді қанша нұсқаны атай аласың?', postClear: 'Енді не істеу керегі қаншалықты түсінікті?',
+    willDo: 'Осыдан не істейсің?', all: 'Бәрін', one: 'Бір қадам', none: 'Әзірге ештеңе',
+    share: 'Жоспармен бөлісу', copied: 'Көшірілді', testLog: 'Сынақ журналына арналған деректер', copy: 'Көшіру', restart: 'Қайта өту',
+    planHeader: 'Менің 30 күндік жоспарым', counted: '{n} / {total}',
+    login: 'Кіру', register: 'Аккаунт ашу', nick: 'Ник', password: 'Құпиясөз',
+    authTitle: 'Өз қалаң<br><em>сені күтеді</em>', authSub: 'Аккаунт болса, нәтижелерің жоғалмайды.',
+    nickHint: '3–20 әріп немесе сан. Шын тегіңді жазба.', passHint: 'Кемінде 6 таңба.',
+    guest: 'Аккаунтсыз жалғастыру', account: 'Аккаунт', logout: 'Шығу', toStart: 'Басты бетке',
+    hello: 'Сәлем,<br><em>{n}</em>', myRuns: 'Менің нәтижелерім', noRuns: 'Әзірге бос. Сұрақтардан өтіп, жоспардан не істейтініңді белгіле.',
+    loading: 'Жүктелуде…', privacyAcc: 'Нәтижелер аккаунтыңда сақталады', notSaved: 'Серверге сақталмады: ',
+    e_username_taken: 'Бұл ник бос емес. Басқасын таңда.', e_bad_username: 'Ник: 3–20 әріп, сан немесе _ . - таңбалары, бос орынсыз.',
+    e_bad_password: 'Құпиясөз: 6–100 таңба.', e_bad_credentials: 'Ник немесе құпиясөз қате.',
+    e_unauthorized: 'Қайта кір: сессия аяқталды.', e_too_many_requests: 'Әрекет тым көп. 10 минут күт.',
+    e_network: 'Сервермен байланыс жоқ.', e_other: 'Болмады. Қайта байқап көр.'
+  }
+};
+
+/* ---------- 3. ЛОГИКА ---------- */
+
+const state = {
+  screen: 'start', lang: 'ru', city: 'semey', grade: 9,
+  qi: 0, answers: {}, pre: {}, post: {}, dir: null, feedback: null
+};
+
+/* ---------- АККАУНТ И СЕРВЕР ---------- */
+
+const account = { token: '', name: '', mode: 'login', nick: '', pass: '', error: '', busy: false, runs: null, syncError: '' };
+try {
+  account.token = localStorage.getItem('mycity_token') || '';
+  account.name = localStorage.getItem('mycity_name') || '';
+} catch (e) {}
+
+function setAccount(token, name) {
+  Object.assign(account, { token, name, pass: '', error: '', syncError: '', runs: null });
+  try {
+    if (token) { localStorage.setItem('mycity_token', token); localStorage.setItem('mycity_name', name); }
+    else { localStorage.removeItem('mycity_token'); localStorage.removeItem('mycity_name'); }
+  } catch (e) {}
+}
+
+async function api(method, url, body) {
+  const headers = {};
+  if (account.token) headers.Authorization = 'Bearer ' + account.token;
+  if (body) headers['Content-Type'] = 'application/json';
+  let res, data;
+  try {
+    res = await fetch(url, { method, headers, body: body && JSON.stringify(body) });
+    data = await res.json();
+  } catch (e) { throw new Error('network'); }
+  if (!res.ok) throw new Error(data.error || 'other');
+  return data;
+}
+
+const errorText = (code) => STR[state.lang]['e_' + code] || T('e_other');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function sessionExpired() {
+  setAccount('', '');
+  account.error = 'unauthorized';
+  state.screen = 'auth';
+  render(false);
+}
+
+// Отправляем по очереди, чтобы старый ответ не затёр новый
+let syncChain = Promise.resolve();
+function syncSession(entry) {
+  if (!account.token) return;
+  syncChain = syncChain.then(async () => {
+    const before = account.syncError;
+    try { await api('POST', '/api/sessions', entry); account.syncError = ''; }
+    catch (e) {
+      if (e.message === 'unauthorized') return sessionExpired();
+      account.syncError = e.message;
+    }
+    if (before !== account.syncError && state.screen === 'plan') render(true);
+  });
+}
+
+async function loadRuns() {
+  try { account.runs = (await api('GET', '/api/sessions')).sessions; account.error = ''; }
+  catch (e) {
+    if (e.message === 'unauthorized') return sessionExpired();
+    account.runs = []; account.error = e.message;
+  }
+  if (state.screen === 'account') render(true);
+}
+
+async function submitAuth() {
+  if (account.busy) return;
+  account.busy = true; account.error = ''; render(true);
+  try {
+    const data = await api('POST', '/api/' + account.mode, { username: account.nick.trim(), password: account.pass });
+    setAccount(data.token, data.username);
+    startOver();
+    state.screen = 'start';
+  } catch (e) { account.error = e.message; }
+  account.busy = false;
+  render(false);
+}
+
+const L = (obj) => obj[state.lang];
+const T = (key, vars) => {
+  let s = STR[state.lang][key];
+  if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+};
+
+// 8 класс ≈ 14 лет, 9 ≈ 15, 10 ≈ 16, 11 ≈ 17
+const ageFromGrade = (grade) => grade + 6;
+
+// Сколько часов в неделю у человека (из ответа на последний вопрос; по умолчанию 5)
+function hoursFromAnswers(answers) {
+  const q = QUIZ.find((x) => x.id === 'hours');
+  return answers.hours != null ? q.opts[answers.hours].hours : 5;
+}
+
+// Баллы по направлениям: складываем веса выбранных ответов
+function scoreDirections(answers) {
+  const s = { tech: 0, food: 0, craft: 0, care: 0, biz: 0 };
+  QUIZ.forEach((q) => {
+    if (q.type === 'hours') return;
+    const i = answers[q.id];
+    if (i == null) return;
+    const w = q.opts[i].w || {};
+    for (const k in w) s[k] += w[k];
+  });
+  return s;
+}
+
+// Топ-3 направления. Если все баллы нули («ничего не нравится») — предлагаем три «разведки».
+function rankDirections(answers) {
+  const s = scoreDirections(answers);
+  const order = [...DIR_ORDER].sort((a, b) => s[b] - s[a] || DIR_ORDER.indexOf(a) - DIR_ORDER.indexOf(b));
+  const top = s[order[0]];
+  if (top === 0) {
+    return { explore: true, items: ['tech', 'food', 'care'].map((id) => ({ id, score: 0, fit: 'mid' })) };
+  }
+  return {
+    explore: false,
+    items: order.slice(0, 3).map((id) => ({ id, score: s[id], fit: s[id] >= 0.7 * top ? 'high' : 'mid' }))
+  };
+}
+
+// Фильтр возможностей по возрасту и времени: лучшая доступная сейчас и первая, что откроется позже
+function pickOpps(cityId, dirId, age, hours) {
+  const list = (OPPS[cityId] && OPPS[cityId][dirId]) || [];
+  const fits = list.filter((o) => o.minAge <= age && o.hours <= hours);
+  const byAge = list.filter((o) => o.minAge <= age).sort((a, b) => a.hours - b.hours);
+  const best = fits[0] || byAge[0] || list[0] || null;
+  const later = list.filter((o) => o.minAge > age)[0] || null;
+  return { best, later };
+}
+
+// Сравнение «остаться или уехать» для выбранного направления
+function buildComparison(cityId, dirId, age, hours) {
+  const { best } = pickOpps(cityId, dirId, age, hours);
+  return [
+    { label: 'rIncome', local: T('lower'), big: T('higher') },
+    { label: 'rCost',   local: T('lower'), big: T('higher') },
+    { label: 'rJob',    local: T('easier'), big: T('competition') },
+    { label: 'rNow',    local: best ? L(best) : '—', big: L(DIRECTIONS[dirId].bigNow) }
+  ];
+}
+
+// План на 30 дней: шаг 1 берётся из подобранной возможности
+function buildPlan(cityId, dirId, age, hours) {
+  const { best } = pickOpps(cityId, dirId, age, hours);
+  return [
+    { week: T('week1'),  title: T('s1'), desc: best ? L(best) : '', color: 'var(--cyan)' },
+    { week: T('week2'),  title: T('s2'), desc: T('s2d'),            color: 'var(--pink)' },
+    { week: T('week34'), title: T('s3'), desc: T('s3d'),            color: 'var(--amber)' }
+  ];
+}
+
+function currentCity() { return CITIES.find((c) => c.id === state.city); }
+function currentAge() { return ageFromGrade(state.grade); }
+
+function planText() {
+  const steps = buildPlan(state.city, state.dir, currentAge(), hoursFromAnswers(state.answers));
+  return T('planHeader') + ' (' + L(DIRECTIONS[state.dir].name) + ')\n' +
+    steps.map((s, i) => (i + 1) + '. ' + s.week + ': ' + s.title + (s.desc ? ' — ' + s.desc : '')).join('\n');
+}
+
+// Короткая сводка для журнала тестирования
+function testLogText() {
+  const fbMap = { all: 'всё', one: 'один шаг', none: 'пока ничего' };
+  const dash = (v) => (v == null ? '—' : v);
+  return [
+    'Город: ' + currentCity().name.ru + '; класс: ' + state.grade,
+    'Направление: ' + (state.dir ? DIRECTIONS[state.dir].name.ru : '—'),
+    'До: назвал(а) вариантов — ' + dash(state.pre.count) + '; понятность 1–5 — ' + dash(state.pre.clear),
+    'После: назвал(а) вариантов — ' + dash(state.post.count) + '; понятность 1–5 — ' + dash(state.post.clear),
+    'Сделает: ' + (state.feedback ? fbMap[state.feedback] : '—')
+  ].join('\n');
+}
+
+// Сохраняем сессию в браузере, а если человек вошёл, то и на сервере
+function saveSession() {
+  if (!state.sid) state.sid = String(Date.now());
+  const entry = { sid: state.sid, city: state.city, grade: state.grade, dir: state.dir,
+                  pre: state.pre, post: state.post, feedback: state.feedback };
+  try {
+    const key = 'mycity_sessions';
+    // одна запись на одно прохождение: обновляем её, а не добавляем новую
+    const all = JSON.parse(localStorage.getItem(key) || '[]').filter((s) => s.sid !== state.sid);
+    all.push(Object.assign({ at: new Date().toISOString() }, entry));
+    localStorage.setItem(key, JSON.stringify(all.slice(-50)));
+  } catch (e) { /* хранилище может быть недоступно — не критично */ }
+  syncSession(entry);
+}
+
+/* ---------- 4. ИНТЕРФЕЙС ---------- */
+
+const ICON = {
+  pin: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35E0F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>',
+  back: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F1FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>',
+  check: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E0B24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>',
+  checkBig: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35E0F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>',
+  chev: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3ADD9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>'
+};
+
+const langToggle = () =>
+  '<div class="lang"><button data-act="lang" data-v="kk" class="' + (state.lang === 'kk' ? 'on' : '') + '">Қаз</button>' +
+  '<button data-act="lang" data-v="ru" class="' + (state.lang === 'ru' ? 'on' : '') + '">Рус</button></div>';
+
+const backBtn = (to) =>
+  '<button class="iconbtn" data-act="go" data-v="' + to + '" aria-label="' + T('back') + '">' + ICON.back + '</button>';
+
+const topBar = (to, extra) =>
+  '<div class="top">' + (to ? backBtn(to) : '<span></span>') + '<div class="right">' + (extra || '') + langToggle() + '</div></div>';
+
+const testChip = () => '<span class="test">' + T('testData').toUpperCase() + '</span>';
+
+function chips(group, opts, selected) {
+  return '<div class="row">' + opts.map((o) =>
+    '<button class="pill ' + (selected === o ? 'sel' : '') + '" data-act="metric" data-v="' + group + '|' + o + '">' + o + '</button>'
+  ).join('') + '</div>';
+}
+
+function viewAuth() {
+  const reg = account.mode === 'register';
+  const tab = (mode) => '<button type="button" class="pill ' + (account.mode === mode ? 'sel' : '') + '" data-act="mode" data-v="' + mode + '" aria-pressed="' + (account.mode === mode) + '">' + T(mode) + '</button>';
+  return '<div class="screen"><div class="top"><div class="brand">' + ICON.pin + '<span>' + (state.lang === 'kk' ? 'МЕНІҢ ҚАЛАМ' : 'МОЙ ГОРОД') + '</span></div>' + langToggle() + '</div>' +
+    '<h1>' + T('authTitle') + '</h1><p class="sub">' + T('authSub') + '</p>' +
+    '<div class="row" style="margin-top:24px">' + tab('login') + tab('register') + '</div>' +
+    '<form id="authForm">' +
+    '<label class="flabel">' + T('nick') + '<input class="field" name="nick" autocomplete="username" autocapitalize="none" required minlength="3" maxlength="20" value="' + esc(account.nick) + '"></label>' +
+    (reg ? '<p class="note" style="margin-top:6px">' + T('nickHint') + '</p>' : '') +
+    '<label class="flabel">' + T('password') + '<input class="field" type="password" name="pass" autocomplete="' + (reg ? 'new-password' : 'current-password') + '" required minlength="6" maxlength="100" value="' + esc(account.pass) + '"></label>' +
+    (reg ? '<p class="note" style="margin-top:6px">' + T('passHint') + '</p>' : '') +
+    '<p class="err" role="alert">' + (account.error ? errorText(account.error) : '') + '</p>' +
+    '<button class="cta" type="submit" style="margin-top:8px"' + (account.busy ? ' disabled' : '') + '>' + T(account.mode) + '</button></form>' +
+    '<div class="bottom"><button class="link" data-act="go" data-v="start">' + T('guest') + '</button></div></div>';
+}
+
+function viewAccount() {
+  const runs = account.runs === null ? '<p class="note">' + T('loading') + '</p>'
+    : account.error ? '<p class="err">' + errorText(account.error) + '</p>'
+    : !account.runs.length ? '<p class="note">' + T('noRuns') + '</p>'
+    : '<div class="stack">' + account.runs.map((r) => {
+        const city = CITIES.find((c) => c.id === r.city);
+        return '<div class="dcard"><div class="stitle">' + (DIRECTIONS[r.dir] ? L(DIRECTIONS[r.dir].name) : '—') + '</div>' +
+          '<p class="dtext">' + (city ? L(city.name) : '') + ' · ' + T('gradeLbl', { n: r.grade }) + ' · ' + new Date(r.at).toLocaleDateString('ru-RU') + '</p></div>';
+      }).join('') + '</div>';
+  return '<div class="screen">' + topBar('start') +
+    '<h1>' + T('hello', { n: esc(account.name) }) + '</h1>' +
+    '<div class="label">' + T('myRuns') + '</div>' + runs +
+    '<div class="bottom"><button class="cta" data-act="go" data-v="start">' + T('toStart') + '</button>' +
+    '<button class="link" data-act="logout">' + T('logout') + '</button></div></div>';
+}
+
+// Сводка для организаторов: открывается по адресу /#admin
+const admin = { data: null, error: '' };
+function viewAdmin() {
+  const names = { city: 'Город', grade: 'Класс', dir: 'Направление', preCount: 'Вариантов до', postCount: 'Вариантов после',
+                  preClear: 'Понятность до', postClear: 'Понятность после', feedback: 'Что сделает' };
+  const value = (field, v) => field === 'city' ? CITIES.find((c) => c.id === v).name.ru
+    : field === 'dir' ? DIRECTIONS[v].name.ru
+    : field === 'feedback' ? STR.ru[v] : v;
+  const tables = !admin.data ? '' : '<p class="note">Участников: ' + admin.data.users + '. Прохождений: ' + admin.data.sessions + '.</p>' +
+    Object.keys(names).map((f) => '<table class="t"><thead><tr><th colspan="2">' + names[f] + '</th></tr></thead><tbody>' +
+      Object.entries(admin.data.stats[f]).map(([v, n]) => '<tr><td>' + value(f, v) + '</td><td>' + n + '</td></tr>').join('') +
+      '</tbody></table>').join('');
+  return '<div class="screen"><h1>Сводка</h1><form id="adminForm"><label class="flabel">Ключ администратора' +
+    '<input class="field" type="password" name="key" required></label><p class="err" role="alert">' + admin.error + '</p>' +
+    '<button class="cta" type="submit">Показать</button></form>' + tables + '</div>';
+}
+
+async function loadStats(key) {
+  admin.data = null; admin.error = '';
+  try {
+    const res = await fetch('/api/admin/stats', { headers: { 'X-Admin-Key': encodeURIComponent(key) } });
+    if (res.ok) admin.data = await res.json(); else admin.error = 'Ключ не подошёл или слишком много попыток.';
+  } catch (e) { admin.error = 'Нет связи с сервером.'; }
+  render(false);
+}
+
+function viewStart() {
+  const cities = CITIES.map((c) => c.ready
+    ? '<button class="opt ' + (state.city === c.id ? 'sel' : '') + '" data-act="city" data-v="' + c.id + '"><span>' + L(c.name) + '</span>' + (state.city === c.id ? ICON.checkBig : '') + '</button>'
+    : '<button class="opt" disabled><span>' + L(c.name) + '</span><span class="tag">' + T('soon') + '</span></button>'
+  ).join('');
+  const grades = [8, 9, 10, 11].map((g) =>
+    '<button class="pill ' + (state.grade === g ? 'sel' : '') + '" data-act="grade" data-v="' + g + '">' + g + '</button>').join('');
+  return '<div class="screen">' +
+    '<div class="top"><div class="brand">' + ICON.pin + '<span>' + (state.lang === 'kk' ? 'МЕНІҢ ҚАЛАМ' : 'МОЙ ГОРОД') + '</span></div>' + langToggle() + '</div>' +
+    '<div style="text-align:right"><button class="link" data-act="openaccount">' + (account.token ? T('account') + ': ' + esc(account.name) : T('login') + ' / ' + T('register')) + '</button></div>' +
+    '<h1>' + T('tagline') + '</h1><p class="sub">' + T('sub') + '</p>' +
+    '<div class="label">' + T('yourCity') + '</div><div class="stack">' + cities + '</div>' +
+    '<div class="label">' + T('yourGrade') + '</div><div class="row">' + grades + '</div>' +
+    '<div class="bottom"><button class="cta" data-act="go" data-v="pre">' + T('start') + '</button>' +
+    '<p class="note center" style="margin:2px 0 0">' + T(account.token ? 'privacyAcc' : 'privacy') + '</p></div></div>';
+}
+
+function viewPre() {
+  return '<div class="screen">' + topBar('start') +
+    '<h1>' + T('preTitle') + '</h1>' +
+    '<div class="q">' + T('preCount') + '</div>' + chips('pre.count', COUNT_OPTS, state.pre.count) +
+    '<div class="q">' + T('preClear') + '</div>' + chips('pre.clear', CLEAR_OPTS, state.pre.clear) +
+    '<div class="bottom"><button class="cta" data-act="startquiz">' + T('next') + '</button></div></div>';
+}
+
+function viewQuiz() {
+  const q = QUIZ[state.qi];
+  const sel = state.answers[q.id];
+  const seg = QUIZ.map((_, i) => '<i class="' + (i <= state.qi ? 'on' : '') + '"></i>').join('');
+  const opts = q.opts.map((o, i) =>
+    '<button class="opt ' + (sel === i ? 'sel' : '') + '" data-act="ans" data-v="' + i + '"><span>' + L(o.t) + '</span>' +
+    '<span class="radio">' + (sel === i ? ICON.check : '') + '</span></button>').join('');
+  return '<div class="screen"><div class="top">' + backBtn('prev') +
+    '<div class="progress" aria-hidden="true">' + seg + '</div>' +
+    '<span class="count">' + T('counted', { n: state.qi + 1, total: QUIZ.length }) + '</span></div>' +
+    '<h1 style="font-size:34px">' + L(q.q) + '</h1>' +
+    '<div class="stack" style="margin-top:26px">' + opts + '</div>' +
+    '<div class="bottom"><button class="cta" data-act="next">' + T('next') + '</button>' +
+    '<button class="link" data-act="skipq">' + T('skip') + '</button></div></div>';
+}
+
+function viewResults() {
+  const rank = state.ranking;
+  const age = currentAge();
+  const hours = hoursFromAnswers(state.answers);
+  const cards = rank.items.map((it, idx) => {
+    const d = DIRECTIONS[it.id];
+    const { best, later } = pickOpps(state.city, it.id, age, hours);
+    const fitTag = rank.explore ? '' :
+      '<span class="tag ' + (it.fit === 'high' ? 'pink' : '') + '">' + T('match') + ': ' + T(it.fit) + '</span>';
+    const ageTag = best ? '<span class="tag cyan">' + T('fromAge', { n: best.minAge }) + '</span>' : '';
+    const laterTag = later ? '<span class="tag amber">' + T('opensAt', { n: later.minAge }) + L(later) + '</span>' : '';
+    return '<button class="dcard ' + (idx === 0 ? 'best' : '') + '" data-act="pick" data-v="' + it.id + '">' +
+      '<div class="dhead"><span class="dname">' + L(d.name) + '</span>' + ICON.chev + '</div>' +
+      '<p class="dtext">' + (best ? L(best) : '') + '</p>' +
+      '<div class="tags">' + fitTag + ageTag + laterTag + '</div></button>';
+  }).join('');
+  return '<div class="screen">' + topBar('quiz', testChip()) +
+    '<h1>' + T('resultsTitle') + '</h1>' +
+    '<p class="sub" style="font-size:14px">' + L(currentCity().name) + ' · ' + T('gradeLbl', { n: state.grade }) + ' · ' + T('hoursLbl', { n: hours }) + '</p>' +
+    (rank.explore ? '<p class="note">' + T('explore') + '</p>' : '') +
+    '<div class="stack" style="margin-top:20px;gap:12px">' + cards + '</div></div>';
+}
+
+function viewCompare() {
+  const rows = buildComparison(state.city, state.dir, currentAge(), hoursFromAnswers(state.answers));
+  const body = rows.map((r) =>
+    '<tr><th scope="row"><div>' + T(r.label) + '</div></th><td><div>' + r.local + '</div></td><td><div>' + r.big + '</div></td></tr>').join('');
+  return '<div class="screen">' + topBar('results', testChip()) +
+    '<h1>' + T('compareTitle') + '</h1>' +
+    '<p class="sub" style="font-size:14px">' + L(DIRECTIONS[state.dir].name) + '. ' + T('compareSub') + '</p>' +
+    '<table class="t"><thead><tr><th scope="col" style="width:28%"><br></th>' +
+    '<th scope="col" style="width:36%;color:var(--cyan)"><div>' + L(currentCity().in) + '</div></th>' +
+    '<th scope="col" style="width:36%;color:var(--pink)"><div>' + T('inBig') + '</div></th></tr></thead>' +
+    '<tbody>' + body + '</tbody></table>' +
+    '<p class="note">' + T('exact') + '</p>' +
+    '<div class="bottom"><button class="cta" data-act="go" data-v="plan">' + T('getPlan') + '</button>' +
+    '<button class="link" data-act="go" data-v="results">' + T('toDirs') + '</button></div></div>';
+}
+
+function viewPlan() {
+  const steps = buildPlan(state.city, state.dir, currentAge(), hoursFromAnswers(state.answers));
+  const stepsHtml = steps.map((s, i) =>
+    '<div class="step"><div class="num" style="background:' + s.color + '">' + (i + 1) + '</div><div style="flex:1;min-width:0">' +
+    '<div class="week" style="color:' + s.color + '">' + s.week.toUpperCase() + '</div>' +
+    '<div class="stitle">' + s.title + '</div><p class="sdesc">' + s.desc + '</p></div></div>').join('');
+  const fb = ['all', 'one', 'none'].map((k) =>
+    '<button class="pill ' + (state.feedback === k ? 'sel' : '') + '" data-act="fb" data-v="' + k + '" style="min-height:44px;border-radius:22px;font-size:14px">' + T(k) + '</button>').join('');
+  return '<div class="screen">' + topBar('compare') +
+    '<h1>' + T('planTitle') + '</h1>' +
+    '<div class="stack" style="margin-top:20px;gap:12px">' + stepsHtml + '</div>' +
+    '<div class="label">' + T('willDo') + '</div><div class="row">' + fb + '</div>' +
+    '<div class="label">' + T('afterTitle') + '</div>' +
+    '<div class="q" style="margin-top:0">' + T('postCount') + '</div>' + chips('post.count', COUNT_OPTS, state.post.count) +
+    '<div class="q">' + T('postClear') + '</div>' + chips('post.clear', CLEAR_OPTS, state.post.clear) +
+    (account.syncError ? '<p class="err" role="alert">' + T('notSaved') + errorText(account.syncError) + '</p>' : '') +
+    '<div class="label">' + T('testLog') + '</div>' +
+    '<div class="log" id="log">' + testLogText().replace(/</g, '&lt;') + '</div>' +
+    '<div class="bottom"><button class="cta" data-act="share">' + T('share') + '</button>' +
+    '<button class="cta ghost" data-act="copylog">' + T('copy') + '</button>' +
+    '<button class="link" data-act="restart">' + T('restart') + '</button></div></div>';
+}
+
+const VIEWS = { auth: viewAuth, account: viewAccount, admin: viewAdmin, start: viewStart, pre: viewPre, quiz: viewQuiz, results: viewResults, compare: viewCompare, plan: viewPlan };
+
+function render(keepScroll) {
+  const y = window.scrollY || 0;
+  document.documentElement.lang = state.lang === 'kk' ? 'kk' : 'ru';
+  document.getElementById('app').innerHTML = VIEWS[state.screen]();
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+
+// Копирование текста: сначала современный способ, затем запасной
+function copyText(text, btn) {
+  const done = () => { if (btn) { const old = btn.textContent; btn.textContent = T('copied'); setTimeout(() => { btn.textContent = old; }, 1500); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { /* ничего не поделать */ }
+  document.body.removeChild(ta);
+}
+
+function startOver() {
+  state.qi = 0; state.answers = {}; state.pre = {}; state.post = {}; state.dir = null; state.feedback = null; state.ranking = null; state.sid = null;
+}
+
+const actions = {
+  mode(v) { account.mode = v; account.error = ''; render(true); },
+  openaccount() {
+    state.screen = account.token ? 'account' : 'auth';
+    account.error = '';
+    if (account.token) { account.runs = null; loadRuns(); }
+    render(false);
+  },
+  logout() {
+    api('POST', '/api/logout').catch(() => {});
+    setAccount('', '');
+    account.nick = '';
+    startOver(); state.screen = 'auth'; render(false);
+  },
+  lang(v) { state.lang = v; try { localStorage.setItem('mycity_lang', v); } catch (e) {} render(true); },
+  city(v) { state.city = v; render(true); },
+  grade(v) { state.grade = Number(v); render(true); },
+  go(v) {
+    if (v === 'prev') {
+      if (state.qi > 0) { state.qi -= 1; render(false); } else { state.screen = 'pre'; render(false); }
+      return;
+    }
+    state.screen = v; render(false);
+  },
+  metric(v) {
+    const [group, val] = v.split('|');
+    const [bucket, key] = group.split('.');
+    state[bucket][key] = val;
+    if (bucket === 'post') saveSession();
+    render(true);
+  },
+  startquiz() { state.qi = 0; state.screen = 'quiz'; render(false); },
+  ans(v) { state.answers[QUIZ[state.qi].id] = Number(v); render(true); },
+  next() {
+    if (state.qi < QUIZ.length - 1) { state.qi += 1; render(false); }
+    else { state.ranking = rankDirections(state.answers); state.screen = 'results'; render(false); }
+  },
+  skipq() {
+    delete state.answers[QUIZ[state.qi].id];
+    actions.next();
+  },
+  pick(v) { state.dir = v; state.screen = 'compare'; render(false); },
+  fb(v) { state.feedback = v; saveSession(); render(true); },
+  share(v, el) {
+    const text = planText();
+    if (navigator.share) { navigator.share({ text }).catch(() => {}); } else { copyText(text, el); }
+  },
+  copylog(v, el) { copyText(testLogText(), el); },
+  restart() { startOver(); state.screen = 'start'; render(false); }
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const fn = actions[el.dataset.act];
+  if (fn) fn(el.dataset.v, el);
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.closest('#authForm')) account[e.target.name] = e.target.value;
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'adminForm') loadStats(e.target.elements.key.value);
+  else { account.nick = e.target.elements.nick.value; account.pass = e.target.elements.pass.value; submitAuth(); }
+});
+
+state.screen = location.hash === '#admin' ? 'admin' : account.token ? 'start' : 'auth';
+window.addEventListener('hashchange', () => { if (location.hash === '#admin') { state.screen = 'admin'; render(false); } });
+
+try { const saved = localStorage.getItem('mycity_lang'); if (saved === 'kk' || saved === 'ru') state.lang = saved; } catch (e) {}
+window.__app = { state, QUIZ, DIRECTIONS, OPPS, rankDirections, pickOpps, buildComparison, buildPlan, scoreDirections, hoursFromAnswers, VIEWS, actions, testLogText, planText };
+render(false);
+</script>
+</body>
+</html>
